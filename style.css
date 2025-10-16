@@ -1,0 +1,334 @@
+* { margin:0; padding:0; box-sizing:border-box; font-family:Arial,sans-serif; }
+body { line-height:1.6; background:#f5f5f5; color:#333; }
+header { background:#4caf50; color:white; padding:20px; text-align:center; }
+header nav a { color:white; margin:0 15px; text-decoration:none; font-weight:bold; }
+section { padding:40px 20px; max-width:900px; margin:auto; transition:background 0.3s ease; }
+section:nth-child(even){ background:#e8f5e9; }
+button { padding:10px 20px; background:#4caf50; color:white; border:none; cursor:pointer; font-size:16px; margin:5px; transition:background 0.2s; }
+button:hover { background:#45a049; }
+footer { text-align:center; padding:20px; background:#333; color:white; margin-top:20px; }
+input[type=range]{ width:100%; margin:10px 0; }
+#trigoChart { display:block; margin:20px auto; background:#fff; border:1px solid #ccc; }
+
+/* Tooltip */
+.tooltip { position:relative; cursor:pointer; color:#007BFF; }
+.tooltiptext { visibility:hidden; width:180px; background:#333; color:#fff; text-align:center; border-radius:6px; padding:5px; position:absolute; z-index:1; bottom:125%; left:50%; margin-left:-90px; opacity:0; transition:opacity 0.3s; }
+.tooltip:hover .tooltiptext { visibility:visible; opacity:1; }
+
+/* Cenários */
+.scenario-buttons { margin-top:10px; }
+* { margin:0; padding:0; box-sizing:border-box; font-family:Arial,sans-serif; }
+body { line-height:1.6; background:#f5f5f5; color:#333; }
+header { background:#4caf50; color:white; padding:20px; text-align:center; }
+header nav a { color:white; margin:0 15px; text-decoration:none; font-weight:bold; }
+section { padding:40px 20px; max-width:900px; margin:auto; transition:background 0.3s ease; }
+section:nth-child(even){ background:#e8f5e9; }
+button { padding:10px 20px; background:#4caf50; color:white; border:none; cursor:pointer; font-size:16px; margin:5px; transition:background 0.2s; }
+button:hover { background:#45a049; }
+footer { text-align:center; padding:20px; background:#333; color:white; margin-top:20px; }
+input[type=range]{ width:100%; margin:10px 0; }
+canvas { display:block; margin:20px auto; background:#fff; border:1px solid #ccc; }
+
+/* Tooltip */
+.tooltip { position:relative; cursor:pointer; color:#007BFF; }
+.tooltiptext { visibility:hidden; width:200px; background:#333; color:#fff; text-align:center; border-radius:6px; padding:5px; position:absolute; z-index:1; bottom:125%; left:50%; margin-left:-100px; opacity:0; transition:opacity 0.3s; }
+.tooltip:hover .tooltiptext { visibility:visible; opacity:1; }
+
+/* Cenários */
+.scenario-buttons { margin-top:10px; }
+/* Fonts modernas */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f0f2f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Cabeçalho moderno */
+header {
+    position: sticky;
+    top: 0;
+    background: linear-gradient(90deg,#4caf50,#2e7d32);
+    color: white;
+    padding: 15px 20px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    z-index: 100;
+}
+header nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+header nav a:hover {
+    text-decoration: underline;
+    color: #ffeb3b;
+}
+
+/* Seções modernas */
+section {
+    padding: 50px 20px;
+    max-width: 900px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+}
+
+/* Títulos */
+h1, h2 {
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+h2 { color: #2e7d32; }
+
+/* Botões modernos */
+button {
+    padding: 12px 25px;
+    background: #4caf50;
+    border-radius: 8px;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+button:hover {
+    background: #2e7d32;
+    transform: translateY(-2px);
+}
+
+/* Slider moderno */
+input[type=range] {
+    width: 100%;
+    margin: 15px 0;
+}
+
+/* Cards de quiz e simulador */
+#quizContainer, #lineChart, #trigoChart {
+    padding: 20px;
+    border-radius: 15px;
+    background: #f9f9f9;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+}
+
+/* Tooltip modernizada */
+.tooltiptext {
+    background: #2e7d32;
+    border-radius: 8px;
+    padding: 8px;
+    font-size: 14px;
+    color: #fff;
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+    transform: translateY(-10px);
+}
+.tooltip:hover .tooltiptext {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Rodapé moderno */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #2e7d32;
+    color: #fff;
+    font-weight: 500;
+}
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f0f2f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Cabeçalho moderno */
+header {
+    position: sticky;
+    top: 0;
+    background: linear-gradient(90deg,#4caf50,#2e7d32);
+    color: white;
+    padding: 15px 20px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    z-index: 100;
+}
+header nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+header nav a:hover {
+    text-decoration: underline;
+    color: #ffeb3b;
+}
+
+/* Seções com sombra e arredondamento */
+section {
+    padding: 50px 20px;
+    max-width: 900px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+}
+
+h1, h2 {
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+h2 { color: #2e7d32; }
+
+/* Botões modernos */
+button {
+    padding: 12px 25px;
+    background: #4caf50;
+    border-radius: 8px;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+button:hover {
+    background: #2e7d32;
+    transform: translateY(-2px);
+}
+
+/* Slider moderno */
+input[type=range] {
+    width: 100%;
+    margin: 15px 0;
+}
+
+/* Cards para gráficos e quiz */
+#quizContainer, #lineChart, #trigoChart {
+    padding: 20px;
+    border-radius: 15px;
+    background: #f9f9f9;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    transition: box-shadow 0.3s;
+}
+#quizContainer button {
+    margin: 5px 5px 5px 0;
+    transition: transform 0.2s, background 0.2s;
+}
+#quizContainer button:hover {
+    transform: translateY(-2px);
+}
+
+/* Tooltip moderna */
+.tooltiptext {
+    background: #2e7d32;
+    border-radius: 8px;
+    padding: 8px;
+    font-size: 14px;
+    color: #fff;
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+    transform: translateY(-10px);
+}
+.tooltip:hover .tooltiptext {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Rodapé moderno */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #2e7d32;
+    color: #fff;
+    font-weight: 500;
+}
+/* Tooltip animada */
+.tooltiptext {
+    background: #2e7d32;
+    border-radius: 10px;
+    padding: 8px;
+    font-size: 14px;
+    color: #fff;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.tooltip:hover .tooltiptext {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Scroll reveal para seções */
+section {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease-out;
+}
+section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Botões micro-interação */
+button:active {
+    transform: scale(0.95);
+}
+
+/* Gradiente animado no fundo dos gráficos */
+canvas {
+    background: linear-gradient(180deg, #e8f5e9 0%, #ffffff 100%);
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    transition: background 0.5s ease;
+}
+#quizContainer button {
+    margin: 5px 5px 5px 0;
+    transition: transform 0.2s, background 0.2s;
+    background-color: #2196f3; /* azul inicial */
+    color: #fff;
+}
+
+#quizContainer button:hover {
+    transform: translateY(-2px);
+    background-color: #1976d2; /* azul mais escuro ao passar o mouse */
+}
+#quizContainer button {
+    margin: 5px 5px 5px 0;
+    transition: transform 0.2s, background 0.2s;
+    background-color: #2196f3; /* azul inicial */
+    color: #fff;
+}
+
+#quizContainer button:hover {
+    transform: translateY(-2px);
+    background-color: #1976d2; /* azul mais escuro ao passar o mouse */
+}
+/* ==================== RESPONSIVIDADE CELULAR ==================== */
+@media (max-width: 768px){
+    header h1{font-size:22px;}
+    header nav a{margin:0 10px; font-size:14px;}
+    section{padding:30px 15px;}
+    button{padding:10px 20px; font-size:14px;}
+    #quizContainer button{width:100%; margin-bottom:10px;}
+    canvas{height:250px !important;}
+}

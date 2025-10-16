@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trigo e Mudanças Climáticas</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+body{font-family:'Poppins',sans-serif;background:#f0f2f5;color:#333;margin:0;padding:0;}
+header{position:sticky;top:0;background:linear-gradient(90deg,#4caf50,#2e7d32);color:#fff;padding:15px 20px;text-align:center;box-shadow:0 4px 6px rgba(0,0,0,0.1);z-index:100;}
+header nav a{color:#fff;margin:0 15px;text-decoration:none;font-weight:600;transition:0.3s;}
+header nav a:hover{text-decoration:underline;color:#ffeb3b;}
+section{padding:50px 20px;max-width:900px;margin:40px auto;background:#fff;border-radius:15px;box-shadow:0 8px 20px rgba(0,0,0,0.05);transition:all 0.8s ease-out;opacity:0;transform:translateY(40px);}
+section.show{opacity:1;transform:translateY(0);}
+h1,h2{font-weight:700;margin-bottom:20px;}
+h2{color:#2e7d32;}
+button{padding:12px 25px;background:#4caf50;border-radius:8px;border:none;color:#fff;cursor:pointer;font-weight:600;font-size:16px;transition:all 0.3s ease;}
+button:hover{background:#2e7d32;transform:translateY(-2px);}
+button:active{transform:scale(0.95);}
+input[type=range]{width:100%;margin:15px 0;}
+#quizContainer,#lineChart,#trigoChart{padding:20px;border-radius:15px;background:#f9f9f9;box-shadow:0 6px 15px rgba(0,0,0,0.08);transition:box-shadow 0.3s;}
+#quizContainer button{margin:5px 5px 5px 0;transition:transform 0.2s,background 0.2s;}
+#quizContainer button:hover{transform:translateY(-2px);}
+.tooltiptext{background:#2e7d32;border-radius:10px;padding:8px;font-size:14px;color:#fff;opacity:0;transform:scale(0.9);transition:opacity 0.4s ease,transform 0.4s ease;position:absolute;z-index:10;}
+.tooltip{position:relative;display:inline-block;cursor:pointer;}
+.tooltip:hover .tooltiptext{opacity:1;transform:scale(1);}
+footer{text-align:center;padding:20px;background:#2e7d32;color:#fff;font-weight:500;}
+.scenario-buttons button{margin-right:10px;margin-top:10px;}
+.progress-bar-container{width:100%;background:#ddd;border-radius:10px;height:20px;margin:10px 0;}
+.progress-bar{width:0%;height:100%;background:#4caf50;border-radius:10px;transition:width 0.5s ease-in-out;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Impactos das Mudanças Climáticas no Trigo</h1>
+<nav>
+<a href="#sobre">Sobre</a>
+<a href="#impactos">Impactos</a>
+<a href="#sistemas">Sistemas Inteligentes</a>
+<a href="#interativo">Interativo</a>
+</nav>
+</header>
+
+<section id="sobre">
+<h2>Sobre o Trigo</h2>
+<p>O trigo é um cereal essencial. As mudanças climáticas podem afetar seu cultivo.
+<span class="tooltip">estresse hídrico
+<span class="tooltiptext">Falta de água que prejudica crescimento e rendimento do trigo.</span>
+</span></p>
+</section>
+
+<section id="impactos">
+<h2>Impactos do Estresse Hídrico</h2>
+<label for="waterLevel">Nível de água (%): <span id="waterValue">100</span></label>
+<input type="range" id="waterLevel" min="0" max="100" value="100">
+<p id="waterTip">Nível ideal de irrigação.</p>
+<canvas id="trigoChart" width="600" height="400"></canvas>
+<div class="scenario-buttons">
+<button data-level="100">Chuva Normal</button>
+<button data-level="50">Seca Moderada</button>
+<button data-level="20">Seca Extrema</button>
+</div>
+</section>
+
+<section id="sistemas">
+<h2>Sistemas Inteligentes</h2>
+<p>Sensores, drones e softwares inteligentes ajudam a monitorar o solo, clima e saúde das plantas, reduzindo perdas.</p>
+</section>
+
+<section id="interativo">
+<h2>Quiz Interativo</h2>
+<p>Teste seus conhecimentos sobre trigo e mudanças climáticas!</p>
+<button id="startQuiz">Começar Quiz</button>
+<div class="progress-bar-container"><div class="progress-bar" id="quizProgress"></div></div>
+<div id="quizContainer"></div>
+<p id="quizScore"></p>
+
+<h2>Simulador de Rendimento ao Longo dos Anos</h2>
+<canvas id="lineChart" width="600" height="300"></canvas>
+</section>
+
+<footer>
+<p>Projeto Integrador - IF Goiano</p>
+</footer>
+
+<script>
+// ==================== VARIÁVEIS ====================
+const waterSlider = document.getElementById('waterLevel');
+const waterValue = document.getElementById('waterValue');
+const waterTip = document.getElementById('waterTip');
+const impactSection = document.getElementById('impactos');
+let currentYield = parseInt(waterSlider.value);
+let displayedYield = currentYield;
+
+// ==================== FUNÇÕES ====================
+function getBarColor(percent){
+    if(percent>60) return '#4caf50';
+    else if(percent>30) return '#ffc107';
+    else return '#f44336';
+}
+function getTip(percent){
+    if(percent>60) return "Nível ideal de irrigação.";
+    else if(percent>30) return "Atenção: irrigação moderada necessária.";
+    else return "⚠ Risco de perda da colheita!";
+}
+function updateUI(value){
+    waterValue.textContent=value;
+    waterTip.textContent=getTip(value);
+    impactSection.style.backgroundColor=getBarColor(value)+'33';
+}
+
+// ==================== GRÁFICO DE BARRA ====================
+const canvas = document.getElementById('trigoChart');
+const ctx = canvas.getContext('2d');
+
+function drawChart(yieldPercent){
+    const gradient = ctx.createLinearGradient(0,0,0,canvas.height);
+    if(yieldPercent > 60){ gradient.addColorStop(0,'#a8e6a1'); gradient.addColorStop(1,'#4caf50'); }
+    else if(yieldPercent > 30){ gradient.addColorStop(0,'#fff3cd'); gradient.addColorStop(1,'#ffc107'); }
+    else{ gradient.addColorStop(0,'#f8d7da'); gradient.addColorStop(1,'#f44336'); }
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    const barHeight = yieldPercent*3;
+    ctx.fillStyle = gradient;
+    ctx.fillRect(250,400-barHeight,100,barHeight);
+
+    ctx.fillStyle="#000"; ctx.font="20px Poppins";
+    ctx.fillText(`Rendimento: ${yieldPercent.toFixed(0)}%`,180,30);
+
+    ctx.strokeStyle="#000"; ctx.lineWidth=2;
+    ctx.strokeRect(250,100,100,300);
+}
+function animate(){
+    if(displayedYield!==currentYield){
+        displayedYield += (currentYield-displayedYield)*0.1;
+        drawChart(displayedYield);
+        requestAnimationFrame(animate);
+    } else drawChart(displayedYield);
+}
+drawChart(currentYield);
+updateUI(currentYield);
+
+// ==================== EVENTOS SLIDER E CENÁRIOS ====================
+waterSlider.addEventListener('input', ()=>{
+    currentYield=parseInt(waterSlider.value);
+    updateUI(currentYield);
+    animate();
+    updateLineChart();
+});
+document.querySelectorAll('.scenario-buttons button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+        const level = parseInt(btn.dataset.level);
+        waterSlider.value=level;
+        currentYield=level;
+        updateUI(currentYield);
+        animate();
+        updateLineChart();
+    });
+});
+
+// ==================== QUIZ ====================
+const quizData=[
+    {question:"O que é estresse hídrico?",options:["Excesso de água","Falta de água","Muito sol","Fertilizante em excesso"],answer:"Falta de água"},
+    {question:"Qual tecnologia ajuda no monitoramento do trigo?",options:["Drones","Carros elétricos","Impressoras 3D","Celulares"],answer:"Drones"},
+    {question:"O trigo precisa de qual clima para melhor produção?",options:["Frio intenso","Clima moderado e úmido","Deserto","Tropical extremo"],answer:"Clima moderado e úmido"},
+    {question:"O que a irrigação faz no trigo?",options:["Reduz rendimento","Mantém rendimento","Aumenta doenças","Não interfere"],answer:"Mantém rendimento"},
+    {question:"Qual impacto de seca extrema?",options:["Aumenta produção","Diminui produção","Não afeta","Melhora qualidade"],answer:"Diminui produção"},
+    {question:"Qual a importância do trigo na alimentação mundial?",options:["Fonte de proteína","Fonte de carboidrato","Não é importante","Fonte de gordura"],answer:"Fonte de carboidrato"},
+    {question:"O que sensores e drones monitoram?",options:["Solo e clima","Animais","Carros","Cidade"],answer:"Solo e clima"},
+    {question:"Como o calor extremo afeta o trigo?",options:["Melhora crescimento","Reduz florescimento","Não afeta","Aumenta produção"],answer:"Reduz florescimento"},
+    {question:"O que a irrigação insuficiente causa?",options:["Estresse hídrico","Mais crescimento","Sementes extras","Sem efeito"],answer:"Estresse hídrico"},
+    {question:"O trigo é mais cultivado em qual continente?",options:["África","América do Sul","Europa","Ásia"],answer:"Ásia"},
+    {question:"A tecnologia ajuda a:",options:["Aumentar produção","Diminuir produção","Não ajuda","Destruir planta"],answer:"Aumentar produção"},
+    {question:"Qual é o principal efeito da seca prolongada?",options:["Aumento de colheita","Perda de rendimento","Não há efeito","Mais sementes"],answer:"Perda de rendimento"},
+    {question:"Qual fator ambiental é mais crítico para o trigo?",options:["Chuva","Vento","Temperatura","Luminosidade"],answer:"Chuva"},
+    {question:"O trigo precisa de que tipo de solo?",options:["Arenoso","Argiloso fértil","Pedregoso","Ácido extremo"],answer:"Argiloso fértil"},
+    {question:"Qual é uma solução inteligente para irrigação?",options:["Sistema automatizado","Caminhões","Manual","Nada"],answer:"Sistema automatizado"}
+];
+const startQuizBtn=document.getElementById('startQuiz');
+const quizContainer=document.getElementById('quizContainer');
+const quizScore=document.getElementById('quizScore');
+const quizProgress=document.getElementById('quizProgress');
+
+startQuizBtn.addEventListener('click',()=>{
+    quizContainer.innerHTML=''; quizScore.textContent=''; quizProgress.style.width='0%';
+    let score=0;
+
+    quizData.forEach((q,i)=>{
+        const div=document.createElement('div'); div.classList.add('question-block');
+        const h3=document.createElement('h3'); h3.textContent=`${i+1}. ${q.question}`;
+        div.appendChild(h3);
+
+        q.options.forEach(option=>{
+            const btn=document.createElement('button'); btn.textContent=option;
+            btn.addEventListener('click', function(){
+                if(btn.disabled) return;
+                if(option===q.answer){score++; btn.style.backgroundColor='#4caf50';}
+                else{btn.style.backgroundColor='#f44336';}
+                div.querySelectorAll('button').forEach(b=>b.disabled=true);
+
+                quizProgress.style.width=((i+1)/quizData.length*100)+'%';
+                quizProgress.style.transition='width 0.5s ease-in-out';
+
+                if(Array.from(quizContainer.querySelectorAll('button')).every(b=>b.disabled)){
+                    let medal='';
+                    if(score<=4) medal='🥉 Bronze';
+                    else if(score<=9) medal='🥈 Prata';
+                    else medal='🥇 Ouro';
+                    quizScore.innerHTML=`Você acertou ${score} de ${quizData.length} perguntas! <br>Medalha: ${medal}`;
+                }
+            });
+            div.appendChild(btn);
+        });
+        quizContainer.appendChild(div);
+    });
+});
+
+// ==================== GRÁFICO DE LINHA ====================
+const lineCanvas=document.getElementById('lineChart');
+const lineCtx=lineCanvas.getContext('2d');
+const years=[2025,2026,2027,2028,2029,2030];
+const scenarios={
+    normal:[100,100,100,100,100,100],
+    secaModerada:[80,75,78,70,72,68],
+    secaExtrema:[50,45,40,35,30,28]
+};
+let currentScenario='normal';
+
+function calculateYields(sliderValue){
+    const base=scenarios[currentScenario];
+    return base.map(v=>Math.round(v*(sliderValue/100)));
+}
+
+function drawLineChart(){
+    const yields=calculateYields(currentYield);
+    lineCtx.clearRect(0,0,lineCanvas.width,lineCanvas.height);
+
+    lineCtx.strokeStyle="#000"; lineCtx.lineWidth=2;
+    lineCtx.beginPath(); lineCtx.moveTo(50,10); lineCtx.lineTo(50,250); lineCtx.lineTo(580,250); lineCtx.stroke();
+
+    lineCtx.beginPath(); lineCtx.strokeStyle="#4caf50"; lineCtx.lineWidth=3;
+    yields.forEach((y,i)=>{const x=50+i*100; const yPos=250 - y*2; if(i===0) lineCtx.moveTo(x,yPos); else lineCtx.lineTo(x,yPos);});
+    lineCtx.stroke();
+
+    yields.forEach((y,i)=>{
+        const x=50+i*100; const yPos=250 - y*2;
+        lineCtx.fillStyle="#4caf50"; lineCtx.beginPath(); lineCtx.arc(x,yPos,6,0,2*Math.PI); lineCtx.fill();
+        lineCtx.font="12px Poppins"; lineCtx.fillStyle="#333";
+        lineCtx.fillText(`${y}%`, x-10, yPos-10);
+    });
+}
+function updateLineChart(){ drawLineChart(); }
+updateLineChart();
+
+// ==================== SCROLL REVEAL ====================
+const sections=document.querySelectorAll('section');
+window.addEventListener('scroll',()=>{
+    const triggerBottom=window.innerHeight*0.85;
+    sections.forEach(section=>{
+        const sectionTop=section.getBoundingClientRect().top;
+        if(sectionTop<triggerBottom) section.classList.add('show');
+    });
+});
+</script>
+</body>
+</html>
+<canvas id="trigoChart" style="width:100%; max-width:600px; height:300px;"></canvas>
